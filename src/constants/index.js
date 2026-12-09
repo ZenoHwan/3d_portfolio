@@ -106,7 +106,7 @@ const experiences = [
     company_name: "Seagate",
     icon: seagate,
     iconBg: "#0f141a",
-    date: "Jan 2017 - Jun 2017",
+    date: "Feb 2020 - Jul 2020",
     points: [
       "Built and maintained internal web apps with Java, JSP, Servlet and SQL.",
       "Collaborated with PMs and engineers on the access provision module powering Seagate's internal tooling.",
