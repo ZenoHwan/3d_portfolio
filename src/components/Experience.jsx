@@ -6,6 +6,25 @@ import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 
+// Turns "[text](url)" inside a point into a link; everything else stays plain text.
+const renderPoint = (point) =>
+  point.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <a
+        key={i}
+        href={m[2]}
+        target="_blank"
+        rel="noreferrer"
+        className="text-accent underline underline-offset-4 hover:text-info"
+      >
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
+
 const ExperienceCard = ({ experience, index }) => (
   <article className="tui-card p-6 font-mono">
     <div className="flex items-start gap-4">
@@ -31,7 +50,7 @@ const ExperienceCard = ({ experience, index }) => (
               key={i}
               className="text-text/80 text-[13px] pl-4 tracking-wide leading-[22px] relative before:content-['→'] before:absolute before:left-0 before:text-accent"
             >
-              {point}
+              {renderPoint(point)}
             </li>
           ))}
         </ul>
