@@ -131,7 +131,7 @@ const projects = [
   {
     name: "Fuyoh",
     description:
-      "Malaysian motor and travel insurance aggregator. Core contributor for 18 months (Feb 2025 – Jul 2026) across four services: a Go/Gin backend integrating five insurers for quotes, policies and payments; a Playwright scraper service that recovers quotes when insurer portals return referred cases; a Next.js 14 storefront in EN/MS/ZH; and a Go microservice that renders policy PDFs. Still live — I have since handed it off.",
+      "Malaysian motor and travel insurance aggregator. Worked on a Go/Gin backend integrating five insurers for quotes, policies and payments, a Playwright scraper that recovers quotes when insurer portals return referred cases, a Next.js storefront in EN/MS/ZH, and a Go service that renders policy PDFs.",
     tags: [
       { name: "go", color: "blue-text-gradient" },
       { name: "nextjs", color: "green-text-gradient" },
