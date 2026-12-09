@@ -75,7 +75,7 @@ const technologies = [
 const experiences = [
   {
     title: "Software Engineer",
-    company_name: "Coinranking",
+    company_name: "Coinranking (Netherlands)",
     icon: coinranking,
     iconBg: "#0f141a",
     date: "Jul 2024 - Nov 2026",
@@ -90,7 +90,7 @@ const experiences = [
   },
   {
     title: "Full Stack Developer",
-    company_name: "Bjak",
+    company_name: "Bjak (Malaysia)",
     icon: bjak,
     iconBg: "#0f141a",
     date: "Aug 2021 - Jul 2024",
