@@ -78,13 +78,14 @@ const experiences = [
     company_name: "Coinranking",
     icon: coinranking,
     iconBg: "#0f141a",
-    date: "Jul 2024 - Present",
+    date: "Jul 2024 - Nov 2026",
     points: [
       "Full-stack on Coinranking Hub — production crypto market-data platform.",
       "Microservices, real-time prices, and account/billing systems.",
       "Built a Go service that uses the Claude Batch API with web search to write coin descriptions, about pages and tags.",
-      "Generated llms.txt and markdown versions of the API docs, and use Claude Code and Codex every day.",
-      "Node.js · TypeScript · Go · Astro · React · Fastify · Express · MariaDB · Redis · Docker · AWS",
+      "Generated llms.txt and markdown versions of the API docs, and used Claude Code and Codex every day.",
+      "Also worked on Worldvectorlogo, the company's free SVG logo library, in Laravel (PHP) and PostgreSQL: paid business accounts on Stripe, a credit-billed public API, trigram search, perceptual-hash duplicate detection and Claude-translated brand pages.",
+      "Node.js · TypeScript · Go · PHP · Laravel · Astro · React · Fastify · Express · MariaDB · PostgreSQL · Redis · Docker · AWS",
     ],
   },
   {
@@ -97,6 +98,7 @@ const experiences = [
       "Shipped motor insurance and motor loan products across Next.js, Node.js, NestJS, React, Express and MongoDB.",
       "Owned end-to-end features: frontend, backend algorithms, API integrations and peer code review.",
       "Bootstrapped Motor Loan from zero — architecture, data model, integrations, launch.",
+      "Led Cantan (cantan.jp), a car insurance comparison site for Japan, from project kickoff through to launching the first MVP.",
     ],
   },
   {
@@ -124,6 +126,7 @@ const projects = [
       { name: "postgresql", color: "pink-text-gradient" },
     ],
     image: cardranking,
+    source_code_link: "https://cardranking.app/",
   },
   {
     name: "Fuyoh",

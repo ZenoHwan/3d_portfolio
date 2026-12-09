@@ -55,10 +55,11 @@ const About = () => {
         </p>
         <p className="mt-3 text-text/90 text-[15px] leading-[28px]">
           Software engineer. Full-stack. 6+ yrs shipping web products across
-          fintech, insurtech and crypto. Currently building crypto data
+          fintech, insurtech and crypto. Most recently built crypto data
           infrastructure at <span className="text-accent">Coinranking</span> —
-          Hub, real-time prices, account/billing. Node.js, TypeScript, Go,
-          Astro, React, MariaDB, Redis, Docker, AWS.
+          Hub, real-time prices, account/billing — and worked on its logo
+          library, Worldvectorlogo. Node.js, TypeScript, Go, PHP/Laravel,
+          Astro, React, MariaDB, PostgreSQL, Redis, Docker, AWS.
         </p>
         <p className="mt-3 text-text/90 text-[15px] leading-[28px]">
           For 18 months I built <span className="text-accent">Fuyoh</span> — a

@@ -67,7 +67,7 @@ const Hero = () => {
             <p className={`${styles.heroSubText} text-text`}>
               <span className="text-accent">→</span> Software engineer.{" "}
               <span className="text-info">Full-stack.</span>{" "}
-              Building crypto data products at{" "}
+              Most recently built crypto data products at{" "}
               <a
                 href="https://coinranking.com"
                 target="_blank"
