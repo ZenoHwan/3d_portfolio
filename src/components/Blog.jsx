@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "highlight.js/styles/github-dark.css";
 
-import { styles } from "../styles";
 
 // Posts live in the database. When /blog or /blog/<slug> is the first page loaded, api/blog.js
 // has already embedded the data in the HTML (window.__BLOG__); otherwise it is fetched.
@@ -30,7 +29,7 @@ function useApi(url, initial) {
 
 const Status = ({ children }) => <p className="mt-8 text-muted text-[14px]">{children}</p>;
 
-const shell = `${styles.paddingX} max-w-5xl mx-auto pt-28 pb-20 min-h-screen font-mono`;
+const shell = "journal-page";
 
 const useTitle = (title) =>
   useEffect(() => {
@@ -58,18 +57,16 @@ export const BlogList = () => {
   const { data, error } = useApi("/api/posts", boot.posts && boot);
   const posts = data?.posts;
   return (
-    <main className={shell}>
-      <p className={styles.sectionSubText}>// blog</p>
-      <h1 className={`${styles.sectionHeadText} mt-2`}>
-        <span className="text-accent">&gt;</span> ls ./blog
-      </h1>
+    <main id="main-content" className={shell}>
+      <p className="page-location">Blog</p>
+      <h1 className="journal-title">Notes from building</h1>
 
       {error ? (
-        <Status>error: {error.message}</Status>
+        <Status>Posts couldn’t be loaded. Please try again.</Status>
       ) : !posts ? (
-        <Status>loading…</Status>
+        <Status>Loading…</Status>
       ) : posts.length === 0 ? (
-        <Status>total 0 — nothing published yet.</Status>
+        <Status>Nothing published yet. Check back soon.</Status>
       ) : (
         <ul className="mt-8 list-none">
           {posts.map((post) => (
@@ -104,9 +101,9 @@ export const BlogPost = () => {
   }, [slug]);
 
   return (
-    <main className={shell}>
+    <main id="main-content" className={shell}>
       <Link to="/blog" className="text-[13px] text-muted hover:text-accent transition-colors">
-        <span className="text-accent">$</span> cd ../blog
+        ← Back to blog
       </Link>
 
       {post ? (
@@ -119,9 +116,9 @@ export const BlogPost = () => {
           <div className="prose-tui mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
         </article>
       ) : error ? (
-        <Status>cat: {slug}: {error.message === "Not found" ? "No such file or directory" : error.message}</Status>
+        <Status>{error.message === "Not found" ? "This post could not be found." : "This post couldn’t be loaded. Please try again."}</Status>
       ) : (
-        <Status>loading…</Status>
+        <Status>Loading…</Status>
       )}
     </main>
   );

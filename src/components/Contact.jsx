@@ -1,31 +1,22 @@
-import React, { useRef, useState } from "react";
-import { motion } from "motion/react";
-import emailjs from "@emailjs/browser";
-
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { useState } from "react";
 
 const Contact = () => {
-  const formRef = useRef();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ state: "idle", message: "" });
+  const loading = status.state === "sending";
+  const handleChange = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      alert("One of the fields is empty. Please fill up the form.");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (loading) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({ state: "error", message: "Please fill in your name, email and message." });
       return;
     }
-    setLoading(true);
-    emailjs
-      .send(
+    setStatus({ state: "sending", message: "Sending your message…" });
+    try {
+      const { default: emailjs } = await import("@emailjs/browser");
+      await emailjs.send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
@@ -36,95 +27,30 @@ const Contact = () => {
           message: `from ${form.email}: ${form.message}`,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-          setForm({ name: "", email: "", message: "" });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-          alert("Something went wrong. Please try again.");
-        }
       );
+      setStatus({ state: "success", message: "Thanks for reaching out. I’ll get back to you as soon as possible." });
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus({ state: "error", message: "Your message couldn’t be sent. Please try again or email me directly. Your draft is still here." });
+    }
   };
 
   return (
-    <div className="xl:mt-12 flex xl:flex-row flex-col gap-10 overflow-hidden">
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] tui-card p-5 sm:p-8 font-mono"
-      >
-        <p className={styles.sectionSubText}>// 04_contact</p>
-        <h3 className={`${styles.sectionHeadText} mt-2 font-sans`}>
-          <span className="text-accent">&gt;</span> send-message
-        </h3>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-10 flex flex-col gap-6"
-        >
-          <label className="flex flex-col">
-            <span className="text-accent text-[12px] mb-2">
-              <span className="text-muted">$</span> name
-            </span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="your name..."
-              className="bg-primary py-3 px-4 placeholder:text-muted text-text border border-border focus:border-accent outline-none font-mono text-base sm:text-[14px] transition-colors"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-accent text-[12px] mb-2">
-              <span className="text-muted">$</span> email
-            </span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="your@email.com"
-              className="bg-primary py-3 px-4 placeholder:text-muted text-text border border-border focus:border-accent outline-none font-mono text-base sm:text-[14px] transition-colors"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-accent text-[12px] mb-2">
-              <span className="text-muted">$</span> message
-            </span>
-            <textarea
-              rows={6}
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="type your message..."
-              className="bg-primary py-3 px-4 placeholder:text-muted text-text border border-border focus:border-accent outline-none font-mono text-base sm:text-[14px] resize-none transition-colors"
-            />
-          </label>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="border border-accent text-accent hover:bg-accent hover:text-primary min-h-11 py-3 px-6 w-full sm:w-fit font-mono font-bold text-[14px] transition-colors disabled:opacity-50"
-          >
-            {loading ? "sending..." : "./send-message"}
-          </button>
+    <section id="contact" className="page-section contact-section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>For roles, projects, or a conversation about software, email me at <a href="mailto:hwanchinyang@gmail.com">hwanchinyang@gmail.com</a>.</p>
+      <details className="contact-disclosure">
+        <summary>Use the contact form</summary>
+        <form onSubmit={handleSubmit} className="contact-form" aria-busy={loading}>
+          <label>Name<input required autoComplete="name" type="text" name="name" value={form.name} onChange={handleChange} placeholder="Your name" disabled={loading} /></label>
+          <label>Email<input required autoComplete="email" type="email" name="email" value={form.email} onChange={handleChange} placeholder="you@example.com" disabled={loading} /></label>
+          <label>Message<textarea required rows={4} name="message" value={form.message} onChange={handleChange} placeholder="What are you working on?" disabled={loading} /></label>
+          <button type="submit" disabled={loading} className="button-primary">{loading ? "Sending…" : "Send message"}<span aria-hidden="true">↗</span></button>
+          <p role="status" aria-live="polite" className={`form-status ${status.state}`}>{status.message}</p>
         </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className="hidden md:block xl:flex-1 xl:h-auto md:h-[550px]"
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
+      </details>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, "contact");
+export default Contact;

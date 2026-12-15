@@ -10,22 +10,19 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "resume": "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=src/assets/HwanChinYang.pdf resume/resume.html"
+    "resume": "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=src/assets/HwanChinYang.pdf resume/resume.html",
+    "check:performance": "node scripts/check-performance.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@neondatabase/serverless": "^1.2.1",
-    "@react-three/drei": "^10.0.0",
-    "@react-three/fiber": "^9.0.0",
     "@vercel/analytics": "^1.5.0",
-    "maath": "^0.10.8",
-    "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.0.0",
-    "three": "^0.170.0"
+    "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
+    "@fontsource/ia-writer-quattro": "^5.3.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

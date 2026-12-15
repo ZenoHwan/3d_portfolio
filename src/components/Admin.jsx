@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { marked } from "marked";
 import "highlight.js/styles/github-dark.css";
 
-import { styles } from "../styles";
 
 const api = async (url, options) => {
   const res = await fetch(url, {
@@ -272,7 +271,7 @@ const Admin = () => {
   };
 
   return (
-    <main className={`${styles.paddingX} max-w-7xl mx-auto pt-28 pb-20 min-h-screen font-mono`}>
+    <main id="main-content" className="admin-page font-mono">
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-text font-bold text-[22px]">
           <span className="text-accent">&gt;</span> sudo ./blog

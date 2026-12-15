@@ -13,22 +13,22 @@ const App = () => {
   return (
     <BrowserRouter>
       <Analytics />
-      <div className="relative z-0 bg-primary text-text scanlines">
+      <div id="top" className="site-shell">
         <Navbar />
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blog" element={<BlogList />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/admin" element={<Admin />} />
-          </Routes>
-        </Suspense>
-        <footer className="border-t border-border px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center font-mono text-[12px] text-muted">
-          <p className="break-words">
-            <span className="text-accent">$</span> echo "built with react + three.js + tailwind ·{" "}
-            <span className="text-accent">© {new Date().getFullYear()} hwan</span>"
-          </p>
-        </footer>
+        <div className="document-column">
+          <Suspense fallback={<main id="main-content" className="route-loading" role="status">Loading…</main>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/blog" element={<BlogList />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/admin" element={<Admin />} />
+            </Routes>
+          </Suspense>
+          <footer className="site-footer">
+            <p>© {new Date().getFullYear()} Hwan Chin Yang</p>
+            <a href="#top">Back to top ↑</a>
+          </footer>
+        </div>
       </div>
     </BrowserRouter>
   );

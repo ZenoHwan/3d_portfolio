@@ -1,146 +1,90 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-
-import { styles } from "../styles";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { navLinks } from "../constants";
-import { menu, close } from "../assets";
 import resume from "../assets/HwanChinYang.pdf";
 
-const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const sectionIds = ["overview", ...navLinks.map(nav => nav.id)];
 
+// Which home section the reader is in. Read on scroll (not IntersectionObserver)
+// because Home is lazy-loaded and its sections don't exist when the nav mounts.
+const useActiveSection = (enabled) => {
+  const [active, setActive] = useState("overview");
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 100);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = toggle ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
+    if (!enabled) return;
+    const update = () => {
+      const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sectionIds.at(-1)
+        : sectionIds.findLast(id => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.35);
+      setActive(current || "overview");
     };
-  }, [toggle]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [enabled]);
+  return active;
+};
+
+// Decorative napping cat: breathes and snores, wakes up on hover. All motion is CSS (.sidebar-cat).
+const SidebarCat = () => (
+  <svg className="sidebar-cat" viewBox="0 0 100 70" aria-hidden="true">
+    <ellipse className="cat-shadow" cx="54" cy="64.5" rx="34" ry="2.5" />
+    <path className="cat-tail" d="M80 55 q15 1 12 -15" />
+    <ellipse className="cat-body" cx="54" cy="51" rx="30" ry="13.5" />
+    <g className="cat-head">
+      <path className="cat-fur" d="M14.5 41 15.5 24 28 34Z M30 34 42.5 24 43.5 41Z" />
+      <circle className="cat-fur" cx="29" cy="46" r="15" />
+      <path className="cat-pink" d="M18 36 18.6 29.5 23.5 33.5Z M34.5 33.5 39.4 29.5 40 36Z" />
+      <path className="cat-eyes-closed" d="M20 47 q3.5 3 7 0 M31 47 q3.5 3 7 0" />
+      <g className="cat-eyes-open"><circle cx="23.5" cy="46.5" r="2.3" /><circle cx="34.5" cy="46.5" r="2.3" /></g>
+      <path className="cat-pink" d="M27.3 50.6 h3.4 l-1.7 2Z" />
+      <ellipse className="cat-pink cat-blush" cx="18" cy="52" rx="2.8" ry="1.7" />
+      <ellipse className="cat-pink cat-blush" cx="40" cy="52" rx="2.8" ry="1.7" />
+    </g>
+    <g className="cat-zzz"><text x="47" y="28">z</text><text x="55" y="19">z</text><text x="64" y="9">z</text></g>
+    <path className="cat-heart" d="M56 22 c-7-5-7-10.500-3-10.500 c2 0 3 1.800 3 1.800 c0 0 1-1.800 3-1.800 c4 0 4 5.500-3 10.500Z" />
+  </svg>
+);
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const toggleRef = useRef(null);
+  useEffect(() => setOpen(false), [location]);
+  const onHome = location.pathname === "/";
+  const section = useActiveSection(onHome);
+  const active = onHome ? section : location.pathname.startsWith("/blog") ? "blog" : null;
+  const linkProps = (id, current = "location") => active === id ? { className: "is-active", "aria-current": current } : {};
 
   return (
-    <>
-    <nav
-      className={`w-full flex items-center py-3 sm:py-4 fixed top-0 z-20 font-mono pt-[max(0.75rem,env(safe-area-inset-top))] transition-all duration-200 ${
-        scrolled || toggle ? "bg-primary/90 backdrop-blur border-b border-border" : "bg-transparent"
-      }`}
-    >
-      <div className={`${styles.paddingX} w-full flex justify-between items-center max-w-7xl mx-auto`}>
-        <Link
-          to="/"
-          className="flex items-center gap-2 sm:gap-3 group min-h-11"
-          onClick={() => {
-            setActive("");
-            setToggle(false);
-            window.scrollTo(0, 0);
-          }}
-        >
-          <span className="text-accent text-[18px] font-bold">$</span>
-          <p className="text-text text-[15px] sm:text-[16px] font-semibold cursor-pointer flex items-center">
-            hwan
-            <span className="hidden xs:inline">
-              <span className="text-muted mx-1">@</span>
-              <span className="text-info">portfolio</span>
-              <span className="text-muted mx-1">:~$</span>
-            </span>
-            <span className="hidden sm:inline text-accent ml-1">full-stack</span>
-          </p>
+    <header className="site-sidebar" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    }}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="sidebar-profile">
+        <Link className="profile-link" to="/" onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>
+          <span className="profile-mark" aria-hidden="true">h.</span>
+          <span><strong>Hwan Chin Yang</strong><small>Software engineer</small></span>
         </Link>
-
-        <ul className="list-none hidden sm:flex flex-row gap-8 items-center">
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-accent" : "text-muted"
-              } hover:text-accent text-[14px] font-medium cursor-pointer transition-colors`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`/#${nav.id}`}>./{nav.title.toLowerCase()}</a>
-            </li>
-          ))}
-          <li className="text-muted hover:text-accent text-[14px] font-medium transition-colors">
-            <Link to="/blog" onClick={() => setActive("")}>./blog</Link>
-          </li>
-          <a
-            href={resume}
-            target="_blank"
-            rel="noreferrer"
-            className="text-accent hover:bg-accent hover:text-primary border border-accent px-3 py-1.5 text-[13px] font-semibold transition-colors"
-          >
-            resume.pdf
-          </a>
-        </ul>
-
-        <div className="sm:hidden flex items-center">
-          <button
-            type="button"
-            aria-expanded={toggle}
-            aria-label={toggle ? "Close menu" : "Open menu"}
-            className="flex min-h-11 min-w-11 items-center justify-center"
-            onClick={() => setToggle(!toggle)}
-          >
-            <img
-              src={toggle ? close : menu}
-              alt=""
-              className="w-6 h-6 object-contain"
-            />
-          </button>
-        </div>
+        <button ref={toggleRef} className="menu-toggle" type="button" aria-expanded={open} aria-controls="navigation-links" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
       </div>
-    </nav>
-      {/* ponytail: sibling of <nav>, not a child — the nav's backdrop-blur breaks compositing of fixed descendants */}
-      {toggle && (
-        <div className="sm:hidden fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.25rem)] bottom-0 bg-primary border-t border-border px-6 py-6 z-30">
-          <ul className="list-none flex flex-col gap-1">
-            {navLinks.map((nav) => (
-              <li key={nav.id}>
-                <a
-                  href={`/#${nav.id}`}
-                  className={`flex min-h-11 items-center font-mono font-medium text-[16px] ${
-                    active === nav.title ? "text-accent" : "text-muted"
-                  }`}
-                  onClick={() => {
-                    setToggle(false);
-                    setActive(nav.title);
-                  }}
-                >
-                  ./{nav.title.toLowerCase()}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/blog"
-                className="flex min-h-11 items-center font-mono font-medium text-[16px] text-muted"
-                onClick={() => {
-                  setToggle(false);
-                  setActive("");
-                }}
-              >
-                ./blog
-              </Link>
-            </li>
-            <li>
-              <a
-                href={resume}
-                target="_blank"
-                rel="noreferrer"
-                className="flex min-h-11 items-center font-mono text-[16px] text-accent"
-              >
-                resume.pdf
-              </a>
-            </li>
-          </ul>
+      <nav id="navigation-links" className={`sidebar-navigation ${open ? "is-open" : ""}`} aria-label="Main navigation">
+        <p className="sidebar-label">Explore</p>
+        <ul>
+          <li><Link to="/" {...linkProps("overview", "page")} onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>Home</Link></li>
+          {navLinks.map(nav => <li key={nav.id}><a href={`/#${nav.id}`} {...linkProps(nav.id)} onClick={() => setOpen(false)}>{nav.title}</a></li>)}
+          <li><Link to="/blog" {...linkProps("blog", "page")}>Blog</Link></li>
+        </ul>
+        <div className="sidebar-resources">
+          <a href={resume} target="_blank" rel="noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+          <a href="mailto:hwanchinyang@gmail.com">Email me <span aria-hidden="true">↗</span></a>
         </div>
-      )}
-    </>
+        <SidebarCat />
+      </nav>
+    </header>
   );
 };
 

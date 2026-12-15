@@ -1,18 +1,24 @@
-import { About, Contact, Experience, Hero, Works, StarsCanvas } from "./components";
+import { useEffect } from "react";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Works from "./components/Works";
+import Contact from "./components/Contact";
 
-const Home = () => (
-  <>
-    <div className="relative">
+const Home = () => {
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
+  }, []);
+  return (
+    <main id="main-content">
       <Hero />
-    </div>
-    <About />
-    <Experience />
-    <Works />
-    <div className="relative z-0">
+      <Experience />
+      <Works />
+      <About />
       <Contact />
-      <StarsCanvas />
-    </div>
-  </>
-);
+    </main>
+  );
+};
 
 export default Home;
