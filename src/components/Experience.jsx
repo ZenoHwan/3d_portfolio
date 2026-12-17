@@ -16,7 +16,7 @@ const Experience = () => (
             <div className="career-heading">
               <img className="career-logo" src={experience.icon} alt="" width="40" height="40" />
               <div><h3 id={`${experience.id}-title`}>{experience.company_name}</h3><p>{experience.title}{experience.location && <span> · {experience.location}</span>}</p></div>
-              <p className="experience-date">{experience.date}</p>
+              <p className="experience-date">{experience.date} · {experience.duration}</p>
             </div>
             <ul className="career-points">{experience.points.map((point, i) => <li key={i}>{renderPoint(point)}</li>)}</ul>
             <ul className="stack-list" aria-label={`${experience.company_name} technologies`}>{experience.stack.map(item => <li key={item}>{item}</li>)}</ul>

@@ -35,6 +35,7 @@ const experiences = [
     location: "Netherlands",
     icon: coinranking,
     date: "Jul 2024 - Nov 2026",
+    duration: "2 yrs 5 mos",
     focus: "Crypto market data & developer platforms",
     points: [
       "Built across the full stack on Coinranking Hub: production crypto market data, real-time prices, microservices, and account and billing systems.",
@@ -51,6 +52,7 @@ const experiences = [
     location: "Malaysia",
     icon: bjak,
     date: "Aug 2021 - Jul 2024",
+    duration: "3 yrs",
     focus: "Insurance, motor loans & product launches",
     points: [
       "Shipped motor insurance and loan products, owning end-to-end features across the frontend, backend algorithms, third-party API integrations, and peer code review.",
@@ -65,6 +67,7 @@ const experiences = [
     company_name: "Seagate",
     icon: seagate,
     date: "Feb 2020 - Jul 2020",
+    duration: "6 mos",
     focus: "Internal applications & access provisioning",
     points: [
       "Built and maintained internal web applications using Java, JSP, Servlets, and SQL.",
