@@ -6,7 +6,7 @@ const Works = () => (
     <p className="section-intro">A few products I’ve built or contributed to.</p>
     <div className="project-list">
       {projects.filter(project => project.source_code_link).map(project => (
-        <article id={`project-${project.name.toLowerCase()}`} className="project-item" key={project.name}>
+        <article id={`project-${project.name.toLowerCase().replaceAll(" ", "-")}`} className="project-item" key={project.name}>
           <div className="project-copy">
             <h3><a href={project.source_code_link} target="_blank" rel="noreferrer">{project.name} <span aria-hidden="true">↗</span></a></h3>
             <p className="project-category">{project.category}</p>

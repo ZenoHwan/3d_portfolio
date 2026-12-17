@@ -5,6 +5,7 @@ import anthonyLondon from "../assets/company/anthonyLondon.webp";
 import cardranking from "../assets/cardranking.webp";
 import fuyoh from "../assets/fuyoh.webp";
 import check4d from "../assets/check4d.webp";
+import angelcircle from "../assets/angelcircle.webp";
 import idential from "../assets/idential.webp";
 
 export const navLinks = [
@@ -115,6 +116,20 @@ const projects = [
     tags: [],
     image: check4d,
     source_code_link: "https://www.check4dresult.com/",
+  },
+  {
+    name: "Angel Circle",
+    category: "Events & membership · Web platform",
+    summary: "Event registration and member management for a Malaysian angel-investor community, from sign-up and payment to QR check-in at the door.",
+    description:
+      "Bilingual (Chinese and English) event pages with member pricing, QR tickets, and a members-only video area. Admins get a landing page editor, a member CRM, and a phone-camera check-in scanner. Built with Next.js, React and TypeScript on Supabase (PostgreSQL and image storage), with Stripe Checkout for payments, Resend for email, Twilio for WhatsApp, and hosting on Vercel.",
+    tags: [
+      { name: "nextjs", color: "blue-text-gradient" },
+      { name: "supabase", color: "green-text-gradient" },
+      { name: "stripe", color: "pink-text-gradient" },
+    ],
+    image: angelcircle,
+    source_code_link: "https://myangelcircle.com/",
   },
   {
     name: "Idential.xyz",
